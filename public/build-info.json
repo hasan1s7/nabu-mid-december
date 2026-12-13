@@ -1,6 +1,6 @@
 {
   "applicationVersion": "1.18.0",
-  "buildId": "nabu-1.18.0-lexama-open-dictionary-candidate-84e89dc91f2b-deb7e2629c0a",
+  "buildId": "nabu-1.18.0-lexama-open-dictionary-candidate-b35e44d46116-81c6b222acbb",
   "channel": "lexama-open-dictionary-candidate",
   "fingerprintPolicy": "nabu-desktop-source-v2",
   "productMode": null,
@@ -13,9 +13,9 @@
     "lexaState": 3,
     "sqliteUserVersion": 4
   },
-  "sourceCommit": "84e89dc91f2b1ccd9137f7d70921c1ed4aeae5c5",
+  "sourceCommit": "b35e44d461165f8fa1fa3a0a57e93fc0b69aa73a",
   "sourceDirtyAtBuild": false,
-  "sourceFileCount": 584,
-  "sourceFingerprint": "deb7e2629c0a3c9f4d1b3ca75da5a84b0db6812d17b7f7a99085a9b3ea6906fe",
+  "sourceFileCount": 589,
+  "sourceFingerprint": "81c6b222acbbe7d53d96cbff0c70a9fc4a8c20d705dc905ba66e4deed6d1fd18",
   "targetRelease": "1.18.1"
 }
