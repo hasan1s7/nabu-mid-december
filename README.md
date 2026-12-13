@@ -15,7 +15,7 @@ The reader supports Arabic, Chinese, English, French, German, Italian, Japanese,
 Download and extract the source, or clone this repository. With Python 3.11 or newer installed, run:
 
 ```sh
-python tools/verify_public_release.py --prepare
+python scripts/verify_public_release.py --prepare
 python start_local.py
 ```
 
@@ -25,4 +25,4 @@ The launcher installs the required Python packages on first use and reports the 
 python tools/download_lexama_dictionary.py
 ```
 
-To verify the public source receipt, run `python tools/verify_public_release.py`. The receipt contains an aggregate checksum for the release source.
+To verify the public source receipt, run `python scripts/verify_public_release.py`. The receipt contains an aggregate checksum for the release source.
