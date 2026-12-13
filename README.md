@@ -2,11 +2,11 @@
 
 Nabu helps language learners read a passage, explore an unfamiliar word, practise it, and return to the same place in the text.
 
-[Open the reader](https://hasan1s7.github.io/nabu-mid-december/) · [Open the Nabu app](https://hasan1s7.github.io/nabu-mid-december/app/)
+[Open Nabu](https://hasan1s7.github.io/nabu-mid-december/) · [Open the passage reader](https://hasan1s7.github.io/nabu-mid-december/reader/)
 
 ## Read and practise
 
-Open **Library → Read and practise**, choose a language and open a passage. Select a word to see its meaning and start a question. **Back to text** returns to the selected occurrence. Practice history on this device distinguishes a first response, a hint and a retry.
+From Nabu, choose **Reader**, then **Library → Read and practise**, choose a language and open a passage. Select a word to see its meaning and start a question. **Back to text** returns to the selected occurrence. Practice history on this device distinguishes a first response, a hint and a retry.
 
 The reader supports Arabic, Chinese, English, French, German, Italian, Japanese, Korean, Portuguese, Russian, Spanish and Turkish. The hosted edition runs in your browser. Use the same browser and site address to retain your local history.
 

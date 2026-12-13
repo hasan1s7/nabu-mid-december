@@ -1,0 +1,32 @@
+.topbar .pages-reader-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.pages-reader-link:hover { background: var(--mint); }
+.pages-reader-link svg { width: 17px; height: 17px; }
+@media (max-width: 760px) {
+  .topbar .topbar-start, .topbar .topbar-right { gap: 6px; }
+  .topbar .pages-reader-link { min-height: 38px; padding: 0 9px; font-size: 11px; }
+  .pages-reader-link svg { display: none; }
+}
+@media (max-width: 430px) {
+  .topbar #new-user-tab::before, .topbar #circuit-toggle::before { display: none; }
+  .topbar .topbar-start, .topbar .topbar-right { gap: 4px; }
+  .topbar #new-user-tab, .topbar #circuit-toggle { padding-inline: 7px; }
+}
+@media (max-width: 370px) {
+  .topbar { padding-inline: 6px; gap: 3px; }
+  .topbar #connection { padding-inline: 3px; font-size: 10px; }
+  .topbar #circuit-toggle { max-width: 60px; }
+}
