@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-nabu-build="nabu-pages-1.18.0-lexama-open-dictionary-candidate-f72ec3070d6e">
+<html lang="en" data-nabu-build="nabu-pages-1.18.0-lexama-open-dictionary-candidate-f72ec3070d6e-home-4b5a05a2c38b">
 <head>
   <meta charset="utf-8">
   <!--NABU_BASE-->
@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#324f7b">
   <meta name="description" content="Read what you love. Understand what you need. Nabu keeps language support close to your content.">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ALTeCiF+5O2xq9uvkNUVMiLOcD8QdmFqxBtJAZNccCE=' 'sha256-+EDFVQtKf6Q1bC75xNuEWJJuvV8x4j6kDv7Ne2R2YkU='; script-src-attr 'none'; style-src 'self' 'sha256-WDidLz/aiUX76JPdnnDSbZ04LdqpanHMmNgDPVtmz7A='; img-src 'self' data:; connect-src 'self' https://api.mymemory.translated.net; media-src 'self' blob: https: http://127.0.0.1:* http://localhost:*; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ALTeCiF+5O2xq9uvkNUVMiLOcD8QdmFqxBtJAZNccCE=' 'sha256-+EDFVQtKf6Q1bC75xNuEWJJuvV8x4j6kDv7Ne2R2YkU='; script-src-attr 'none'; style-src 'self' 'sha256-PqLHkvU0EFTjCCsICgpHitT6znadEG+iQbkUud47Tpg='; img-src 'self' data:; connect-src 'self' https://api.mymemory.translated.net; media-src 'self' blob: https: http://127.0.0.1:* http://localhost:*; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
   <title>Nabu 1.18.0 · Stay with the story</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjMTAzYTM1Ii8+PGNpcmNsZSBjeD0iMTQyIiBjeT0iNDkiIHI9IjE1IiBmaWxsPSIjZWZiZDY4Ii8+PHBhdGggZD0iTTI1IDE1MWgxNDJNMzkgMTM2aDExNGwtMTMtMjFINTJ6TTU3IDExMGg3OGwtMTMtMjBINzB6TTc1IDg1aDQybC0xMC0xOUg4NXoiIGZpbGw9IiNmMmM0NzciLz48cGF0aCBkPSJNODggNjZoMTZsOSAxOUg3OXpNNzAgOTBoNTJsMTMgMjBINTd6TTUyIDExNWg4OGwxMyAyMUgzOXoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEwM2EzNSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHBhdGggZD0iTTkzIDE1MXYtMjVoMTR2MjUiIGZpbGw9IiMxMDNhMzUiLz48L3N2Zz4=" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
@@ -979,6 +979,39 @@ body[data-view="circuit"] .reading-tools{display:none}
 @media(max-width:390px){.topbar{padding-inline:12px}.topbar-right{gap:6px}#circuit-toggle{max-width:80px}.new-user-tab{padding-inline:8px}.circuit-other-tools{grid-template-columns:1fr}}
 
 .startup-help{max-width:560px;margin:24px auto;text-align:center;font-size:13px;line-height:1.7}.startup-help summary{cursor:pointer;color:var(--green);font-weight:600}.startup-help a{color:var(--green);font-weight:700}.fatal .button-row{margin:24px 0}.fatal .small-print{margin-top:18px}.fatal #startup-error{overflow-wrap:anywhere}
+
+.topbar .pages-reader-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.pages-reader-link:hover { background: var(--mint); }
+.pages-reader-link svg { width: 17px; height: 17px; }
+@media (max-width: 760px) {
+  .topbar .topbar-start, .topbar .topbar-right { gap: 6px; }
+  .topbar .pages-reader-link { min-height: 38px; padding: 0 9px; font-size: 11px; }
+  .pages-reader-link svg { display: none; }
+}
+@media (max-width: 430px) {
+  .topbar #new-user-tab::before, .topbar #circuit-toggle::before { display: none; }
+  .topbar .topbar-start, .topbar .topbar-right { gap: 4px; }
+  .topbar #new-user-tab, .topbar #circuit-toggle { padding-inline: 7px; }
+}
+@media (max-width: 370px) {
+  .topbar { padding-inline: 6px; gap: 3px; }
+  .topbar #connection { padding-inline: 3px; font-size: 10px; }
+  .topbar #circuit-toggle { max-width: 60px; }
+}
 </style>
 </head>
 <body>
@@ -990,9 +1023,9 @@ body[data-view="circuit"] .reading-tools{display:none}
     <div class="sidebar-bottom"><a class="nav-item" href="./lexa" data-nabu-lexa-entry hidden>Lexa reader</a><a class="nav-item" href="./capture-demo.html">Capture demo</a><a class="nav-item" href="./nabu-diagnostics.html">Build &amp; connection</a><a class="nav-item" href="./about.html">About Nabu</a><div class="local-status"><span class="status-dot"></span><span id="storage-label">Guest library on this device</span></div><button class="nav-item" data-action="go" data-view="settings" id="settings-nav"></button></div>
   </aside>
   <div class="app-shell">
-    <header class="topbar"><div class="topbar-start"><button type="button" id="new-user-tab" class="new-user-tab" data-action="go" data-view="new-user">New user</button><span class="breadcrumb">NABU</span></div><div class="topbar-right"><button type="button" id="circuit-toggle" class="new-user-tab" data-action="circuit-enable">Try the reading beta</button><button id="connection" class="connection" data-action="account">On this device</button><button class="avatar" data-action="go" data-view="settings" aria-label="Open settings" id="avatar">N</button></div></header>
+    <header class="topbar"><div class="topbar-start"><button type="button" id="new-user-tab" class="new-user-tab" data-action="go" data-view="new-user">New user</button><a class="pages-reader-link" href="../reader/" aria-label="Open passage reader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></svg>Reader</a><span class="breadcrumb">NABU</span></div><div class="topbar-right"><button type="button" id="circuit-toggle" class="new-user-tab" data-action="circuit-enable">Try the reading beta</button><button id="connection" class="connection" data-action="account">On this device</button><button class="avatar" data-action="go" data-view="settings" aria-label="Open settings" id="avatar">N</button></div></header>
     <main id="main" tabindex="-1"><div class="loading-screen"><img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjMTAzYTM1Ii8+PGNpcmNsZSBjeD0iMTQyIiBjeT0iNDkiIHI9IjE1IiBmaWxsPSIjZWZiZDY4Ii8+PHBhdGggZD0iTTI1IDE1MWgxNDJNMzkgMTM2aDExNGwtMTMtMjFINTJ6TTU3IDExMGg3OGwtMTMtMjBINzB6TTc1IDg1aDQybC0xMC0xOUg4NXoiIGZpbGw9IiNmMmM0NzciLz48cGF0aCBkPSJNODggNjZoMTZsOSAxOUg3OXpNNzAgOTBoNTJsMTMgMjBINTd6TTUyIDExNWg4OGwxMyAyMUgzOXoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEwM2EzNSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHBhdGggZD0iTTkzIDE1MXYtMjVoMTR2MjUiIGZpbGw9IiMxMDNhMzUiLz48L3N2Zz4=" alt="" aria-hidden="true"><h1>Opening Nabu</h1><p id="startup-status" role="status" aria-live="polite">Opening your private library...</p><details class="startup-help"><summary>Taking too long?</summary><p><a href="./nabu-repair.html">Repair app loading</a> without deleting your words. Do not clear browser site data.</p></details></div></main>
-    <footer class="app-footer"><span>Nabu 1.18.0 · Language, in your own context.</span><a href="./about.html">About Nabu &amp; the founders</a><span>Private notes are never included in shares.</span></footer>
+    <footer class="app-footer"><span>Nabu 1.18.0 · Language, in your own context.</span><a href="./about.html">About Nabu</a><span>Private notes are never included in shares.</span></footer>
   </div>
   <dialog id="modal" aria-labelledby="modal-title"><div class="modal-header"><h2 id="modal-title"></h2><button class="icon-button" data-action="close-modal" aria-label="Close dialog">&#215;</button></div><div id="modal-body"></div></dialog>
   <dialog id="word-sheet" aria-label="Word support"><div id="word-sheet-body"></div></dialog>
