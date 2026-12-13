@@ -16,6 +16,8 @@
 .nabu-alignment .active{background:#e6eddf;color:#263d22;text-decoration:underline;text-underline-offset:4px}
 .nabu-structure-boundary{font-size:.85rem;line-height:1.5;color:#62675e}
 .nabu-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:.5rem}
+.reading-check{box-sizing:border-box;width:min(34rem,94vw);max-height:90dvh;overflow:auto;padding:1.3rem;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--surface)}
+.reading-check::backdrop{background:var(--paper);opacity:1}.reading-check button{display:block;margin-block:.55rem;width:100%;min-height:44px}.reading-check mark{color:inherit;background:transparent;text-decoration:underline;text-underline-offset:.2em}.reading-check p[lang]{font-size:1.35rem;white-space:pre-wrap}.reading-check h2{margin-block-start:0}
 .example-choice{display:flex;align-items:center;justify-content:space-between;gap:.6rem;text-align:start}
 .example-choice small,.nabu-count,.nabu-why,.nabu-scope,.nabu-annotation{font-size:.82rem}
 .nabu-why{margin:.7rem 0}.nabu-why summary{cursor:pointer}.nabu-scope span{text-decoration:underline;text-underline-offset:3px}

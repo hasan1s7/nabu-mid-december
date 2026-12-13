@@ -1,0 +1,134 @@
+{
+  "en": {
+    "line": "I bought a book. My sister bought a book too.",
+    "word": "book",
+    "fresh": "She placed the book on the table.",
+    "freshWord": "book",
+    "meanings": {
+      "book": "a set of pages for reading",
+      "house": "a place where people live",
+      "bread": "food baked from dough"
+    }
+  },
+  "ar": {
+    "line": "📚 A2 | هذا كِتاب، وهذا كِتاب.",
+    "word": "كِتاب",
+    "fresh": "على الطاولة كتاب.",
+    "freshWord": "كتاب",
+    "meanings": {
+      "book": "صفحات مجمّعة للقراءة",
+      "house": "مكان يعيش فيه الناس",
+      "bread": "طعام يُخبز من العجين"
+    }
+  },
+  "zh-CN": {
+    "line": "📚 A2｜我买书，姐姐也买书。",
+    "word": "书",
+    "fresh": "桌上有一本书。",
+    "freshWord": "书",
+    "meanings": {
+      "book": "装订成册供人阅读的文字作品",
+      "house": "人们居住的地方",
+      "bread": "用面团烤成的食品"
+    }
+  },
+  "fr": {
+    "line": "Je lis un livre. Elle cherche un livre.",
+    "word": "livre",
+    "fresh": "Le livre est sur la table.",
+    "freshWord": "livre",
+    "meanings": {
+      "book": "un ouvrage à lire",
+      "house": "un lieu où l’on habite",
+      "bread": "un aliment fait de pâte cuite"
+    }
+  },
+  "ru": {
+    "line": "Вот книга. На полке тоже книга.",
+    "word": "книга",
+    "fresh": "На столе лежит книга.",
+    "freshWord": "книга",
+    "meanings": {
+      "book": "произведение для чтения",
+      "house": "место, где живут люди",
+      "bread": "еда из печёного теста"
+    }
+  },
+  "es": {
+    "line": "Compro un libro. Mi hermana compra otro libro.",
+    "word": "libro",
+    "fresh": "El libro está sobre la mesa.",
+    "freshWord": "libro",
+    "meanings": {
+      "book": "una obra para leer",
+      "house": "un lugar donde se vive",
+      "bread": "un alimento de masa horneada"
+    }
+  },
+  "de": {
+    "line": "Ich lese ein Buch. Sie sucht ein Buch.",
+    "word": "Buch",
+    "fresh": "Das Buch liegt auf dem Tisch.",
+    "freshWord": "Buch",
+    "meanings": {
+      "book": "ein Werk zum Lesen",
+      "house": "ein Ort zum Wohnen",
+      "bread": "ein Lebensmittel aus gebackenem Teig"
+    }
+  },
+  "it": {
+    "line": "Leggo un libro. Lei cerca un libro.",
+    "word": "libro",
+    "fresh": "Il libro è sul tavolo.",
+    "freshWord": "libro",
+    "meanings": {
+      "book": "un’opera da leggere",
+      "house": "un luogo in cui si abita",
+      "bread": "un alimento di pasta cotta al forno"
+    }
+  },
+  "ja": {
+    "line": "私は本を読む。姉も本を読む。",
+    "word": "本",
+    "fresh": "机の上に本がある。",
+    "freshWord": "本",
+    "meanings": {
+      "book": "ページをまとめた読み物",
+      "house": "人が住む場所",
+      "bread": "生地を焼いて作る食べ物"
+    }
+  },
+  "ko": {
+    "line": "책 한 권을 샀다. 동생도 책 한 권을 샀다.",
+    "word": "책",
+    "fresh": "책 한 권이 탁자 위에 있다.",
+    "freshWord": "책",
+    "meanings": {
+      "book": "여러 쪽을 묶은 읽을거리",
+      "house": "사람이 사는 곳",
+      "bread": "반죽을 구운 음식"
+    }
+  },
+  "pt": {
+    "line": "Leio um livro. Ela procura um livro.",
+    "word": "livro",
+    "fresh": "O livro está sobre a mesa.",
+    "freshWord": "livro",
+    "meanings": {
+      "book": "uma obra para ler",
+      "house": "um lugar onde se mora",
+      "bread": "um alimento feito de massa assada"
+    }
+  },
+  "tr": {
+    "line": "Bir kitap aldım. O da bir kitap aldı.",
+    "word": "kitap",
+    "fresh": "Masada bir kitap var.",
+    "freshWord": "kitap",
+    "meanings": {
+      "book": "okumak için bir araya getirilmiş sayfalar",
+      "house": "insanların yaşadığı yer",
+      "bread": "hamurdan yapılan fırın ürünü"
+    }
+  }
+}

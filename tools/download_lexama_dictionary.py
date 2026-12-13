@@ -12,6 +12,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.request
+import urllib.error
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "hasan1s7/nabu-december"
@@ -63,11 +65,6 @@ def install(data_dir: Path, files: dict, *, source_dir: Path | None = None,
         print("Missing or invalid: " + ", ".join(name for name, _ in pending), file=sys.stderr)
         return 1
     gh = shutil.which("gh") if source_dir is None else None
-    if source_dir is None and gh is None:
-        raise ValueError("Install GitHub CLI from https://cli.github.com, then run 'gh auth login' "
-                         "as an account with access to hasan1s7/nabu-december and run this again. "
-                         "Alternatively download the .lexdb release assets in your browser and "
-                         "use --source-dir with their folder.")
     print(f"Installing {len(pending)} files ({sum(r['bytes'] for _, r in pending)/1024**3:.2f} GiB). "
           "Completed, verified files are kept if you need to retry.", flush=True)
     data_dir.mkdir(parents=True, exist_ok=True)
@@ -76,8 +73,15 @@ def install(data_dir: Path, files: dict, *, source_dir: Path | None = None,
             downloaded = Path(temp) / name
             if source_dir is None:
                 print(f"Downloading {name}…", flush=True)
-                subprocess.run([gh, "release", "download", RELEASE, "--repo", REPOSITORY,
-                                "--pattern", name, "--dir", temp], check=True)
+                url = f"https://github.com/{REPOSITORY}/releases/download/{RELEASE}/{name}"
+                try:
+                    with urllib.request.urlopen(url, timeout=120) as response, downloaded.open("wb") as out:
+                        shutil.copyfileobj(response, out, 1024 * 1024)
+                except urllib.error.HTTPError as error:
+                    if not gh or error.code not in (401, 403, 404):
+                        raise
+                    subprocess.run([gh, "release", "download", RELEASE, "--repo", REPOSITORY,
+                                    "--pattern", name, "--dir", temp], check=True)
             else:
                 source = source_dir / name
                 if not valid_file(source, record):

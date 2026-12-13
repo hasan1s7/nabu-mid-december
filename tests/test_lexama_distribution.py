@@ -52,6 +52,12 @@ class DictionaryDistributionTests(unittest.TestCase):
         run.assert_not_called()
         self.assertFalse(dest.exists())
 
+    def test_public_release_download_without_cli(self):
+        dest = self.root / "public"
+        with patch("shutil.which", return_value=None), patch("urllib.request.urlopen", return_value=io.BytesIO(self.body)):
+            self.assertEqual(install(dest, {"words-00.lexdb": self.record}), 0)
+        self.assertTrue(valid_file(dest / "words-00.lexdb", self.record))
+
     def test_symlink_is_not_followed(self):
         dest = self.root / "data"; dest.mkdir()
         outside = self.root / "outside"; outside.write_bytes(self.body)

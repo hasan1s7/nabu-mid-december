@@ -18,6 +18,7 @@ detectLang=function(text){return /\p{L}/u.test(text)?'latin':null;};
 languageOf=function(){return 'Other';};
 var nabuClient=new LexaClient({
   onAccountChanged:function(next,prior){
+    if(typeof readingActive!=='undefined'&&readingActive){readingDialog?.close();readingActive.db?.close();readingActive=null;}
     nabuConnected=false;nabuCaps=null;nabuExposure.clear();nabuPresented.clear();nabuLastMark=null;scribeScope='selection';nabuExposureError='';nabuJob=null;nabuHistoricalVisible=[];nabuPendingGeneration=null;nabuStructure=null;nabuPuzzle=null;
     var dialog=$('#nabu-dialog');if(dialog){dialog.hidden=true;dialog.innerHTML='';}nabuRestoreFocus=null;clearTimeout(nabuPositionTimer);
     if(prior.user||next.user){state=nabuNormalize(N.emptyState());peek=null;study=null;span=null;layoutOpen='';drop='';confirmAct='';A=null;sel=null;selLine=null;tlines=[];editing=false;busy=null;lineBusy=false;chatBusy=false;blobs={};nabuStatus=next.user?'Loading this account…':'Signed out';render();}
@@ -114,7 +115,7 @@ function nabuBar(){
   bar.innerHTML='<span class="nabu-status" role="status" aria-live="polite">'+esc((user?user.handle+' · ':'')+nabuStatus)+'</span>'+
     (nabuStandalone?'<button class="btn sm" data-nabu="export-local">Export browser data</button>':'<button class="btn sm" data-nabu="account">'+(user?'Account & data':'Sign in / data')+'</button><a class="btn sm" href="/learn" data-nabu="learn">Nabu Read / Saved / Practice</a>')+
     '<button class="btn sm" data-nabu="puzzle-open">Build with pieces</button>'+
-    (!T&&state.view==='library'?'<button class="btn sm" data-nabu="examples">Try a reading example</button>':'')+
+    (!T&&state.view==='library'?'<button class="btn sm" data-reading="menu">Read and practise</button><button class="btn sm" data-nabu="examples">Try a reading example</button>':'')+
     (T&&A?'<label>Help language <select id="nabu-output" aria-label="Explanation language">'+N.languages.map(function(l){return '<option value="'+l.code+'"'+(nabuOutput()===l.code?' selected':'')+'>'+esc(l.name)+'</option>';}).join('')+'</select></label>'+(nabuStandalone?'':'<button class="btn sm" data-nabu="keep">Save source</button><button class="btn sm" data-nabu="practice">Optional practice</button><button class="btn sm" data-nabu="history">Source history</button>'):'')+
     (nabuJob?'<span>'+esc('Help: '+nabuJob.status)+'</span><button class="btn sm" data-nabu="job">Inspect generation</button>'+(['queued','running'].includes(nabuJob.status)?'<button class="btn sm" data-nabu="cancel">Cancel generation</button>':''):'');
   var meta=$('#nabu-source');if(meta){meta.textContent=T?(T._nabu&&T._nabu.correction?'Source corrected. Previous annotations and marks are preserved in source history. ':!N.languageCode(T.language)?'Choose a declared source language to use connected help. ':'')+(A?'Study and Known mark this form throughout this text. ':'')+(provider&&provider.available?'Generated help is unreviewed.':user?'Provider unavailable; reading, notes and manual organization remain available.':(nabuStandalone?'Offline reader · browser-local data':'Guest texts are not uploaded when you sign in.'))+(nabuExposureError?' Help receipt unresolved; optional practice is paused.':''):'';}
@@ -189,6 +190,7 @@ function nabuLinks(T,r){
 function nabuCard(T,key,range){
   var t=A&&A.byKey.get(key),r=range||(t&&t.occurrences&&t.occurrences[0]);
   if(r){var exact=T.gloss[nabuCacheKey(r.start,r.end)];if(nabuAnnotationMatches(T,exact,r))return {...(exact.lexicalId?.startsWith('lexical:')?T.lexicalFacts?.[exact.lexicalId]:{}),...exact};}
+  if(r){var practiceTarget=targetFor(T,r);if(practiceTarget&&practiceTarget.meaning(nabuOutput()))return {v:CARDV,m:practiceTarget.meaning(nabuOutput()),c:practiceTarget.scope,_readingPack:true};}
   if(r){var authored=exampleCard(T,r,nabuOutput());if(authored)return authored;}
   var legacy=T.gloss[key];
   return legacy&&!legacy._nabu&&t&&t.count===1?legacy:null;
@@ -202,16 +204,23 @@ subj=function(){
   }else{start=tlines[S.ix[0]].start;end=tlines[S.ix[S.ix.length-1]].end;}
   if(!N.validSpan(T.text,start,end))return null;S.start=start;S.end=end;S.text=T.text.slice(start,end);S.sig=S.kind+':'+start+':'+end+':'+nabuOutput();return S;
 };
-needsCard=function(t){var g=nabuCard(cur(),t.key);return !g||(!g._nabu&&!g._example);};
+needsCard=function(t){var g=nabuCard(cur(),t.key);return !g||(!g._nabu&&!g._example&&!g._readingPack);};
 render=function(){nabuOriginalRender();nabuRestorePosition();nabuBar();applySys();};
 renderCard=function(){
   nabuOriginalCard();var T=cur(),r=nabuSelectedRange(),g=T&&sel&&nabuCard(T,sel.key,r),el=$('#card');nabuLinks(T,subj()?.kind==='term'?r:null);if(!el||!sel||subj()?.kind!=='term'){nabuPresent('dictionary',[]);return;}
   var matched=r&&exampleFor(T,r);
   if(matched?.entry.alternatives?.length)el.insertAdjacentHTML('beforeend','<p class="nabu-ambiguity">Who spoke? Both “I spoke” and “you spoke” remain possible here.</p>');
+  const readingTarget=r&&targetFor(T,r);
+  if(readingTarget){if(readingTarget.id!=='book'&&!readingTarget.category)el.insertAdjacentHTML('beforeend','<p>Expression · <bdi>'+esc(readingTarget.scope)+'</bdi></p>');el.insertAdjacentHTML('beforeend','<button class="btn primary wide" data-reading="guided">Practise this '+(readingTarget.id==='book'?'word':'expression')+'</button>');}
+  else if(r){
+    const candidates=bankSenses(N.languageCode(T.language),T.text.slice(r.start,r.end));
+    if(candidates.length)el.insertAdjacentHTML('beforeend','<details><summary>Practise a word-bank meaning</summary><p class="small">Choose the sense you want. These dictionary entries have not been verified for this sentence.</p>'+candidates.map(c=>'<button class="btn wide" data-reading="sense" data-sense="'+esc(c.id)+'"><bdi>'+esc(c.terms[nabuOutput()])+'</bdi> · '+esc(c.sense)+'</button>').join('')+'</details>');
+    else el.insertAdjacentHTML('beforeend','<p class="small">No passage practice item for this occurrence.</p>');
+  }
   if(r)el.insertAdjacentHTML('beforeend','<button class="btn wide" data-nabu="structure">Lexama · See the pieces</button>');
   if(!nabuStandalone)el.insertAdjacentHTML('beforeend','<button class="btn wide" data-nabu="term"'+(sampleState==='ready'?'':' disabled')+'>'+(g&&g._nabu?'Regenerate':'Generate')+' this term card in '+esc(N.languages.find(function(x){return x.code===nabuOutput();}).name)+'</button>');
   if(g){var why=g._example?exampleFor(T,r)?.entry.reason:g._nabu?.context?'The explanation used source offsets '+g._nabu.context.start+'–'+g._nabu.context.end+'.':'This card belongs to the selected occurrence.';
-    el.insertAdjacentHTML('beforeend','<details class="nabu-why"><summary>Why this answer?</summary><p>'+esc(why)+'</p></details><p class="nabu-annotation">'+(g._example?'Authored reading · unreviewed · English':g._nabu?'Unreviewed annotation for this occurrence. Stored metadata is not assessment evidence.':'Imported or manually supplied annotation; occurrence context and explanation language have not been verified.')+'</p>');}
+    el.insertAdjacentHTML('beforeend','<details class="nabu-why"><summary>Why this answer?</summary><p>'+esc(why)+'</p></details><p class="nabu-annotation">'+(g._readingPack?'Authored practice draft · local reading activity':g._example?'Authored reading · unreviewed · English':g._nabu?'Unreviewed annotation for this occurrence. Stored metadata is not assessment evidence.':'Imported or manually supplied annotation; occurrence context and explanation language have not been verified.')+'</p>');}
   if(nabuLastMark?.id===T.id&&nabuLastMark.form===sel.key&&nabuLastMark.text===T.text)el.insertAdjacentHTML('beforeend','<button class="txtbtn" data-nabu="undo-mark">Undo last mark</button>');
   nabuPresent('dictionary',nabuKeyHelp(r,g));
 };

@@ -31,7 +31,7 @@ def build(check=False, standalone=None):
     page = head[:-len('<style>')] + '<link rel="stylesheet" href="/lexa.css">' + body[len('</style>'):-len('<script>')]
     page += '<script defer src="/lexa.js"></script>\n</body>\n</html>\n'
     css = read('01-styles.css') + '\n' + read('81-nabu.css')
-    entry = read('00-imports.js') + '\n'.join(read(name) for name in MODULES + ['80-nabu.js', '82-accessibility.js', '83-puzzles.js'])
+    entry = read('00-imports.js') + '\n'.join(read(name) for name in MODULES + ['80-nabu.js', '82-accessibility.js', '83-puzzles.js', '84-reading.js'])
     with tempfile.TemporaryDirectory(prefix='lexa-build-') as temp:
         js = Path(temp) / 'lexa.js'
         subprocess.run([str(ROOT / 'node_modules/.bin/esbuild'), '--bundle', '--format=iife', '--target=es2022',

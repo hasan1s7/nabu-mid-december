@@ -654,3 +654,11 @@ lexama/data/*
 !tools/report_lexama03.py
 !lexama/reference_links.py
 !lexama/data/redirects.lexdb
+!Download-Dictionaries.cmd
+!tools/download_lexama_dictionary.py
+!tests/test_lexama_distribution.py
+!lexa/src/84-reading.js
+!public/lexa-reading.js
+!public/lexa-reading-packs.json
+!tests/reading_passage_browser.py
+!tests/reading-passage.test.mjs

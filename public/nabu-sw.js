@@ -1,5 +1,5 @@
 /* Self-contained HTML release. Never cache API responses or personal library data. */
-const BUILD = 'nabu-pages-1.18.0-council-lexa-reader-candidate-f72ec3070d6e';
+const BUILD = 'nabu-pages-1.18.0-lexama-open-dictionary-candidate-f72ec3070d6e';
 const BASE = new URL('./', self.location.href);
 const INDEX = new URL('./index.html', BASE).href;
 const CACHE = 'nabu-translate-shell-' + encodeURIComponent(BASE.pathname) + '-' + BUILD;
